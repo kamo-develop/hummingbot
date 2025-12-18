@@ -24,6 +24,58 @@ services:
     tty: true
     stdin_open: true
     network_mode: host
+
+  hummingbot2:
+    container_name: hummingbot2
+    image: hummingbot/hummingbot:latest
+    # build: # Uncomment this build section and comment image to build Hummingbot locally
+    #   context: .
+    #   dockerfile: Dockerfile
+    volumes:
+      - ./conf2:/home/hummingbot/conf
+      - ./conf2/connectors:/home/hummingbot/conf/connectors
+      - ./conf2/strategies:/home/hummingbot/conf/strategies
+      - ./conf2/controllers:/home/hummingbot/conf/controllers
+      - ./conf2/scripts:/home/hummingbot/conf/scripts
+      - ./logs2:/home/hummingbot/logs
+      - ./data2:/home/hummingbot/data
+      - ./certs2:/home/hummingbot/certs
+      - ./scripts2:/home/hummingbot/scripts
+      - ./controllers2:/home/hummingbot/controllers
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    tty: true
+    stdin_open: true
+    network_mode: host
+
+  hummingbot3:
+    container_name: hummingbot3
+    image: hummingbot/hummingbot:latest
+    # build: # Uncomment this build section and comment image to build Hummingbot locally
+    #   context: .
+    #   dockerfile: Dockerfile
+    volumes:
+      - ./conf3:/home/hummingbot/conf
+      - ./conf3/connectors:/home/hummingbot/conf/connectors
+      - ./conf3/strategies:/home/hummingbot/conf/strategies
+      - ./conf3/controllers:/home/hummingbot/conf/controllers
+      - ./conf3/scripts:/home/hummingbot/conf/scripts
+      - ./logs3:/home/hummingbot/logs
+      - ./data3:/home/hummingbot/data
+      - ./certs3:/home/hummingbot/certs
+      - ./scripts3:/home/hummingbot/scripts
+      - ./controllers3:/home/hummingbot/controllers
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    tty: true
+    stdin_open: true
+    network_mode: host
   #  environment:
   #    - CONFIG_PASSWORD=admin
   #    - CONFIG_FILE_NAME=v2_with_controllers.py
